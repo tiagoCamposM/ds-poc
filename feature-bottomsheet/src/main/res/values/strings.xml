@@ -1,0 +1,8 @@
+<resources>
+    <string name="bottom_sheet_screen_title">Demonstração de Bottom Sheet</string>
+    <string name="bottom_sheet_back_desc">Voltar para a tela principal</string>
+    <string name="bottom_sheet_show_button">Exibir Bottom Sheet com Blur</string>
+    <string name="bottom_sheet_demo_title">Atenção do Sistema</string>
+    <string name="bottom_sheet_demo_desc">Este BottomSheet é gerenciado pelo módulo :feature-bottomsheet seguindo arquitetura MVI, com efeito de blur aplicado no fundo da tela quando ativado.</string>
+    <string name="bottom_sheet_demo_button">Entendido</string>
+</resources>

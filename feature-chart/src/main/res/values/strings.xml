@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chart_preset_selected_message">Preset selecionado: %1$s</string>
+</resources>

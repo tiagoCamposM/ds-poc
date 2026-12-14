@@ -1,0 +1,13 @@
+<resources>
+    <string name="address_title_add">Adicionar Endereço</string>
+    <string name="address_title_edit">Editar Endereço</string>
+    <string name="address_error_cep_required">CEP obrigatório</string>
+    <string name="address_error_rua_required">Rua obrigatória</string>
+    <string name="address_error_bairro_required">Bairro obrigatório</string>
+    <string name="address_error_numero_required">Número obrigatório</string>
+    <string name="address_error_cep_invalid">CEP inválido ou incompleto</string>
+    <string name="address_error_cep_not_found">CEP não encontrado</string>
+    <string name="address_back_content_description">Voltar</string>
+    <string name="address_save_button">Salvar Endereço</string>
+    <string name="address_update_button">Atualizar Endereço</string>
+</resources>

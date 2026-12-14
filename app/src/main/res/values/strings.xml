@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">DS POC</string>
+    <string name="main_title">Design System Showcase</string>
+    <string name="main_available_components">Componentes disponíveis:</string>
+    <string name="main_file_uploader_title">File Uploader</string>
+    <string name="main_file_uploader_desc">Componente stateless para seleção, acompanhamento de upload e validação de anexos.</string>
+    <string name="main_address_add_title">Componente de Endereço (Adicionar)</string>
+    <string name="main_address_add_desc">MVI, validações de CEP/Rua/Bairro/Número, shimmer de carregamento, WebView e pré-visualização.</string>
+    <string name="main_address_edit_title">Componente de Endereço (Editar)</string>
+    <string name="main_address_edit_desc">Tela pré-preenchida para edição de endereço existente.</string>
+    <string name="main_bottom_sheet_title">Bottom Sheet (Informativo)</string>
+    <string name="main_bottom_sheet_desc">Painel inferior modal com efeito blur na tela de fundo e conteúdo customizável.</string>
+    <string name="bottom_sheet_demo_title">Informação Importante</string>
+    <string name="bottom_sheet_demo_desc">Este é um exemplo de consumo do DesignSystemBottomSheet integrando perfeitamente com o Design System da aplicação.</string>
+    <string name="bottom_sheet_demo_button">Fechar</string>
+    <string name="main_error_screen_title">Tela de Erro (Error Screen)</string>
+    <string name="main_error_screen_desc">Componente de tela de erro padronizado pelo Material Design com ações de tentativa de reconexão.</string>
+    <string name="main_chart_title">Gráfico de Linhas Interativo (Line Chart)</string>
+    <string name="main_chart_desc">Componente de gráfico de linhas com suporte a múltiplas séries, mira (crosshair), presets, animações e acessibilidade.</string>
+    <string name="main_calendar_title">Componente de Calendário (Calendar)</string>
+    <string name="main_calendar_desc">Exemplo interativo de calendário com suporte a seleção de data única e intervalo de datas.</string>
+</resources>

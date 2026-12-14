@@ -1,0 +1,4 @@
+- [ ] 1. Criar modelos de dados e enumerações (`CalendarMode.kt`, `CalendarState.kt`, `CalendarIntent.kt`)
+- [ ] 2. Implementar a lógica de grade de calendário e a UI principal em `CalendarComponent.kt`
+- [ ] 3. Criar Compose Previews em `CalendarPreviews.kt`
+- [ ] 4. Compilar e verificar o build do módulo `:designsystem`

@@ -1,0 +1,6 @@
+<resources>
+    <string name="error_screen_title">Erro de Conexão</string>
+    <string name="error_screen_message">Não foi possível estabelecer conexão com o servidor. Verifique sua rede e tente novamente.</string>
+    <string name="error_screen_button">Tentar Novamente</string>
+    <string name="error_toast_retry">Tentando reconectar...</string>
+</resources>

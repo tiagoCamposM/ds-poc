@@ -1,0 +1,10 @@
+<resources>
+    <string name="calendar_demo_title">Exemplo de Calendário</string>
+    <string name="calendar_demo_single_tab">Data Única</string>
+    <string name="calendar_demo_range_tab">Intervalo de Datas</string>
+    <string name="calendar_demo_selected_single">Data selecionada: %1$s</string>
+    <string name="calendar_demo_selected_range">Intervalo selecionado: %1$s até %2$s</string>
+    <string name="calendar_demo_none">Nenhuma data selecionada</string>
+    <string name="calendar_demo_status_label">Status da Seleção:</string>
+    <string name="calendar_demo_start_selected">Início selecionado: %1$s (Selecione o fim)</string>
+</resources>
