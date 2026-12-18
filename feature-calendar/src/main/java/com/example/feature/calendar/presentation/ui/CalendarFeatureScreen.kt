@@ -9,7 +9,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Tab
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -20,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.designsystem.components.calendar.ui.DateRangeCalendar
 import com.example.designsystem.components.calendar.ui.SingleDateCalendar
 import com.example.designsystem.components.scaffold.StandardScreenScaffold
+import com.example.designsystem.core.components.DsText
 import com.example.feature.calendar.R
 import com.example.feature.calendar.presentation.intent.CalendarFeatureIntent
 import com.example.feature.calendar.presentation.mapper.toSelectionSummary
@@ -90,12 +90,12 @@ private fun CalendarFeatureTabs(
         Tab(
             selected = selectedTab == 0,
             onClick = { onTabSelected(0) },
-            text = { Text(text = stringResource(R.string.calendar_demo_single_tab)) },
+            text = { DsText(text = stringResource(R.string.calendar_demo_single_tab)) },
         )
         Tab(
             selected = selectedTab == 1,
             onClick = { onTabSelected(1) },
-            text = { Text(text = stringResource(R.string.calendar_demo_range_tab)) },
+            text = { DsText(text = stringResource(R.string.calendar_demo_range_tab)) },
         )
     }
 }
@@ -113,12 +113,12 @@ private fun CalendarSelectionSummaryCard(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Text(
+            DsText(
                 text = stringResource(R.string.calendar_demo_status_label),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
-            Text(
+            DsText(
                 text = selectionSummary,
                 style = MaterialTheme.typography.bodyLarge,
             )

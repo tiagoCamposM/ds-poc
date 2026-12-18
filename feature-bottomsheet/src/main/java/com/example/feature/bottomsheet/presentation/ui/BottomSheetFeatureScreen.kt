@@ -9,12 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -28,6 +25,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.designsystem.components.bottomsheet.DesignSystemBottomSheet
+import com.example.designsystem.core.components.DsButton
+import com.example.designsystem.core.components.DsIcon
+import com.example.designsystem.core.components.DsIconButton
+import com.example.designsystem.core.components.DsText
 import com.example.feature.bottomsheet.R
 import com.example.feature.bottomsheet.presentation.intent.BottomSheetFeatureIntent
 import com.example.feature.bottomsheet.presentation.mapper.toBottomSheetState
@@ -68,6 +69,7 @@ fun BottomSheetScreen(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BottomSheetContent(
     uiState: BottomSheetFeatureState,
@@ -90,10 +92,10 @@ fun BottomSheetContent(
                 ),
             topBar = {
                 TopAppBar(
-                    title = { Text(text = stringResource(R.string.bottom_sheet_screen_title)) },
+                    title = { DsText(text = stringResource(R.string.bottom_sheet_screen_title)) },
                     navigationIcon = {
-                        IconButton(onClick = onBack) {
-                            Icon(
+                        DsIconButton(onClick = onBack) {
+                            DsIcon(
                                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                                 contentDescription = stringResource(R.string.bottom_sheet_back_desc),
                             )
@@ -113,11 +115,11 @@ fun BottomSheetContent(
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Button(
+                DsButton(
                     onClick = { onIntent(BottomSheetFeatureIntent.ShowBottomSheet) },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Text(text = stringResource(R.string.bottom_sheet_show_button))
+                    DsText(text = stringResource(R.string.bottom_sheet_show_button))
                 }
             }
         }

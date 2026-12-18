@@ -4,8 +4,7 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
@@ -17,6 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.designsystem.components.error.ui.ErrorScreenComponent
+import com.example.designsystem.core.components.DsIcon
+import com.example.designsystem.core.components.DsIconButton
 import com.example.feature.error.presentation.intent.ErrorFeatureIntent
 import com.example.feature.error.presentation.mapper.toErrorScreenState
 import com.example.feature.error.presentation.sideeffect.ErrorFeatureSideEffect
@@ -50,6 +51,7 @@ fun ErrorScreen(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ErrorContent(
     uiState: ErrorFeatureState,
@@ -65,8 +67,8 @@ fun ErrorContent(
             TopAppBar(
                 title = { },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
+                    DsIconButton(onClick = onBack) {
+                        DsIcon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = null,
                         )

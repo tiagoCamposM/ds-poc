@@ -11,9 +11,10 @@ This repository uses a two-stage development workflow: refine requirements first
 
 Select the relevant skill based on the actual request. Do not load every skill for every task.
 
-- **Creating, reviewing, or refining BDDs, user stories, requirements, acceptance criteria, or technical specifications:** use the `bdd-refinement` skill. Do not implement code during refinement.
-- **Creating or modifying a reusable Android Design System component:** use the `android-ds-component` skill.
-- **Implementing a complete Android feature that follows MVI:** use the `android-mvi-feature-implementation` skill.
+- **Creating, reviewing, or refining BDDs, user stories, requirements, acceptance criteria, or technical specifications:** use the `bdd-refinement` skill (`.agents/skills/bdd-refinement`). Do not implement code during refinement.
+- **Creating or modifying core Design System primitives and tokens (`DsButton`, `DsText`, `DsOutlinedTextField`, `DsIcon`, `DsShimmer`, `DsCheckBox`, tokens):** use the `ds-core-component` skill (`.agents/skills/ds-core-component`).
+- **Creating or modifying composite reusable Android Design System components:** use the `android-ds-component` skill (`.agents/skills/android-ds-component`).
+- **Implementing a complete Android feature that follows MVI:** use the `android-mvi-feature-implementation` skill (`.agents/skills/android-mvi-feature-implementation`).
 - **Other Android development tasks:** inspect the repository and read only the Android rules relevant to the files being changed.
 
 ## Approval boundary

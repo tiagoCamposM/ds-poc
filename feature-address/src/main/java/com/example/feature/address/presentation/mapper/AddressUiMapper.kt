@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.example.designsystem.components.address.intent.AddressFormIntent
 import com.example.designsystem.components.address.state.AddressFormState
-import com.example.designsystem.R as DesignSystemR
+import com.example.designsystem.components.R as DesignSystemR
 import com.example.feature.address.R
 import com.example.feature.address.presentation.intent.AddressIntent
 import com.example.feature.address.presentation.state.AddressUiState

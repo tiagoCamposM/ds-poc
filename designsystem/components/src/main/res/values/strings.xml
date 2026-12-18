@@ -1,0 +1,50 @@
+<resources>
+    <string name="file_uploader_add_file">Subir arquivo</string>
+    <string name="file_uploader_empty">Nenhum arquivo anexado</string>
+    <string name="file_uploader_pending">Aguardando envio</string>
+    <string name="file_uploader_uploading">Enviando...</string>
+    <string name="file_uploader_uploaded">Carregado</string>
+    <string name="file_uploader_failed">Falha no envio</string>
+    <string name="file_uploader_retry_file">Tentar enviar novamente: %1$s</string>
+    <string name="file_uploader_remove_file">Remover arquivo: %1$s</string>
+    <string name="file_uploader_space_used">Espaço utilizado</string>
+
+    <!-- Scaffold Strings -->
+    <string name="ds_scaffold_back">Voltar</string>
+
+    <!-- Address Component Strings -->
+    <string name="ds_address_back">Voltar</string>
+    <string name="ds_address_cep_label">CEP *</string>
+    <string name="ds_address_error">Erro</string>
+    <string name="ds_address_clear_cep">Limpar CEP</string>
+    <string name="ds_address_not_know_cep">Não sei meu CEP</string>
+    <string name="ds_address_rua_label">Rua *</string>
+    <string name="ds_address_clear_rua">Limpar Rua</string>
+    <string name="ds_address_bairro_label">Bairro *</string>
+    <string name="ds_address_clear_bairro">Limpar Bairro</string>
+    <string name="ds_address_numero_label">Número *</string>
+    <string name="ds_address_clear_numero">Limpar Número</string>
+    <string name="ds_address_without_number">Endereço sem número (S/N)</string>
+    <string name="ds_address_complemento_label">Complemento (Opcional)</string>
+    <string name="ds_address_clear_complemento">Limpar Complemento</string>
+    <string name="ds_address_preview_title">Pré-visualização do Endereço:</string>
+    <string name="ds_address_preview_empty">Preencha os campos para visualizar o endereço gerado.</string>
+    <string name="ds_address_update_button">Atualizar Endereço</string>
+    <string name="ds_address_save_button">Salvar Endereço</string>
+    <string name="ds_address_webview_title">Busca de CEP - Correios</string>
+    <string name="ds_address_close">Fechar</string>
+
+    <!-- Line Chart Component Strings -->
+    <string name="ds_chart_loading">Carregando gráfico...</string>
+    <string name="ds_chart_empty">Nenhum dado disponível</string>
+    <string name="ds_chart_error">Erro ao carregar dados do gráfico</string>
+    <string name="ds_chart_retry">Tentar novamente</string>
+    <string name="ds_chart_accessibility_description">Gráfico de linhas interativo</string>
+    <string name="ds_chart_position_x">Posição X: %1$s</string>
+    <string name="ds_chart_series_y">%1$s: Y = %2$s</string>
+    <string name="ds_chart_series_y_na">%1$s: Y = N/A</string>
+
+    <!-- Calendar Component Strings -->
+    <string name="ds_calendar_previous_month">Mês anterior</string>
+    <string name="ds_calendar_next_month">Próximo mês</string>
+</resources>

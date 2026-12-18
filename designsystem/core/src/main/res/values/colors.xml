@@ -1,0 +1,4 @@
+<resources>
+    <color name="ds_shimmer_base">#B8B8B8</color>
+    <color name="ds_shimmer_highlight">#8F8F8F</color>
+</resources>

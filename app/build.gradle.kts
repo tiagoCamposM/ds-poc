@@ -33,7 +33,7 @@ android {
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
     implementation(project(":feature-upload"))
-    implementation(project(":designsystem"))
+    implementation(project(":designsystem:components"))
     implementation(project(":feature-address"))
     implementation(project(":feature-bottomsheet"))
     implementation(project(":feature-error"))
