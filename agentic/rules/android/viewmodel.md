@@ -1,17 +1,20 @@
 # Rule: Android ViewModel, State, and Business Responsibilities
 
-## ViewModel
+## ViewModel & Business Logic Architecture
 
 - Prefer a regular `ViewModel` over `AndroidViewModel` unless direct application-context access is genuinely required and justified.
-- Keep the ViewModel focused on presentation state, coordination, and user intents according to the repository architecture.
-- Do not place substantial domain policy, persistence, or data-source implementation in the ViewModel.
-- Do not introduce a separate `BusinessLogic`, UseCase, Interactor, or Manager class merely to wrap a trivial call. Introduce a collaborator when it owns meaningful business behavior, reuse, complexity, or an independent testing boundary.
+- Keep the `ViewModel` focused on presentation state coordination, intent handling (`onIntent`), and side-effect dispatch (`_sideEffect`).
+- **Feature Business Logic Layer (`<Feature>BusinessLogic`):**
+  - Extract domain policy, validation algorithms (e.g. Luhn algorithm, expiry date, form validity), and calculation rules into a dedicated `<Feature>BusinessLogic` class in `com.example.feature.<feature>.business`.
+  - The `ViewModel` must delegate business calculations and validations to its `<Feature>BusinessLogic` collaborator rather than embedding heavy business rules inline.
 
-## State and events
+## StateFlow Updates & `:core` Extensions
 
-- Follow the repository's established MVI/MVVM pattern rather than imposing a new one.
-- Keep durable UI state separate from transient one-off events when replaying the event as state would be incorrect.
-- Keep state, intent, event, mapper, and ViewModel files organized according to project conventions and actual complexity. Do not create empty packages or split tiny declarations mechanically.
+- All ViewModels across the project must use state update extensions from the `:core` module (`com.example.core.extensions.*`):
+  - **`updateState { currentState -> ... }`**: Use for updating flat ViewModel states cleanly without verbose boilerplate.
+  - **`updateNested(getter, setter, transform)`**: Use for updating nested state objects (such as `state.screenState.formState`) immutably without deep nested `.copy()` calls.
+- Feature-specific extensions (e.g., `CreditCardStateExtensions.kt`) should encapsulate domain-specific state mutations by delegating to `:core` extensions.
+- Follow the repository's established MVI/MVVM pattern. Keep durable UI state separate from transient one-off side effects (`Channel`/`Flow`).
 
 ## Coroutines and cancellation
 
@@ -28,5 +31,5 @@
 
 ## Strings and sample data
 
-- Introduce a string/resource abstraction only when it solves a real testability, localization, or platform boundary problem. Do not require a `StringProvider` in every ViewModel.
-- Keep test fixtures, preview data, and demo datasets out of production orchestration code. Use dedicated fixtures or providers when they improve clarity; do not create a `Stubs` class for a single trivial value without benefit.
+- Introduce a string/resource abstraction only when it solves a real testability, localization, or platform boundary problem.
+- Keep test fixtures, preview data, and demo datasets out of production orchestration code. Use dedicated fixtures or providers when they improve clarity.
