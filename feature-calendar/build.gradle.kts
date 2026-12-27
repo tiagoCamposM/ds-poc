@@ -27,6 +27,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core"))
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
     implementation(project(":designsystem:components"))
 

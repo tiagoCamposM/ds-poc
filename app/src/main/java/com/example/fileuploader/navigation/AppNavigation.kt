@@ -19,6 +19,8 @@ import com.example.feature.calendar.presentation.ui.CalendarFeatureScreen
 import com.example.feature.calendar.presentation.viewmodel.CalendarFeatureViewModel
 import com.example.feature.chart.presentation.ui.ChartScreen
 import com.example.feature.chart.presentation.viewmodel.ChartFeatureViewModel
+import com.example.feature.creditcard.presentation.ui.CreditCardFeatureScreen
+import com.example.feature.creditcard.presentation.viewmodel.CreditCardFeatureViewModel
 import com.example.feature.error.presentation.ui.ErrorScreen
 import com.example.feature.error.presentation.viewmodel.ErrorFeatureViewModel
 import com.example.feature.upload.presentation.ui.UploadScreen
@@ -46,6 +48,7 @@ fun AppNavigation(
                 onNavigateToErrorScreen = { currentScreen = Screen.ErrorScreen },
                 onNavigateToChart = { currentScreen = Screen.Chart },
                 onNavigateToCalendarDemo = { currentScreen = Screen.CalendarDemo },
+                onNavigateToCreditCard = { currentScreen = Screen.CreditCard },
                 modifier = modifier.fillMaxSize(),
             )
         }
@@ -127,6 +130,16 @@ fun AppNavigation(
             }
             CalendarFeatureScreen(
                 viewModel = calendarViewModel,
+                onBack = { currentScreen = Screen.Main },
+                modifier = modifier.fillMaxSize(),
+            )
+        }
+        Screen.CreditCard -> {
+            val creditCardViewModel = remember(activity) {
+                ViewModelProvider(activity)[CreditCardFeatureViewModel::class.java]
+            }
+            CreditCardFeatureScreen(
+                viewModel = creditCardViewModel,
                 onBack = { currentScreen = Screen.Main },
                 modifier = modifier.fillMaxSize(),
             )

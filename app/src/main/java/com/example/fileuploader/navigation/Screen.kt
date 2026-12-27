@@ -9,4 +9,5 @@ sealed interface Screen {
     data object ErrorScreen : Screen
     data object Chart : Screen
     data object CalendarDemo : Screen
+    data object CreditCard : Screen
 }

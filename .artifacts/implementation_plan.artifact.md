@@ -1,40 +1,44 @@
-# Plano de Implementação — Componente de Calendário (`CalendarComponent`)
+# Plano de Implementação — Componente de Cadastro e Visualização de Cartões de Crédito
 
-Este plano detalha a criação do novo componente de calendário (`CalendarComponent`) no módulo `:designsystem`, suportando seleção de data única (*Single*) e intervalo de datas (*Range*), navegação por mês, localização e suporte a MVI/State hoisting.
+Implementação do componente de cartões de crédito no módulo `:designsystem:components`, incluindo visualização de cartões em tela dedicada (`CreditCardScreen`), cadastro via Bottom Sheet (`CreditCardBottomSheet`), validação (Luhn e validade), e gerenciamento de estado.
 
 ## Usuário Requer Revisão
 
-> [!IMPORTANT]
-> - O componente será adicionado ao módulo `:designsystem` em `com.example.designsystem.components.calendar`.
-> - Utilizará `java.time.LocalDate` e `YearMonth` para manipulação robusta de datas e meses.
+- Confirmação de que os componentes residirão no pacote `com.example.designsystem.components.creditcard` dentro do subprojeto `:designsystem:components`.
 
-## Questões em Aberto
+## Proposta de Mudanças
 
-Nenhuma. Todos os requisitos foram esclarecidos e aprovados.
+### Módulo `:designsystem:components` (`com.example.designsystem.components.creditcard`)
 
-## Mudanças Propostas
+#### [NEW] [CreditCardModels.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/components/src/main/java/com/example/designsystem/components/creditcard/models/CreditCardModels.kt)
+- Definição da data class `CreditCard` (`id`, `last4`, `cardholderName`, `expiryDate`, `brand`, `isDefault`).
+- Enum `CreditCardBrand` (Visa, Mastercard, Amex, Elo, Unknown) com ícones/cores associados.
 
-### Módulo `:designsystem`
+#### [NEW] [CreditCardValidation.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/components/src/main/java/com/example/designsystem/components/creditcard/util/CreditCardValidation.kt)
+- Implementação do algoritmo de Luhn para validação de números de cartão.
+- Funções de formatação de número (espaçamento a cada 4 dígitos) e validade (`MM/YY`).
+- Detecção automática de bandeira por BIN.
 
-#### [NEW] [CalendarMode.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/src/main/java/com/example/designsystem/components/calendar/model/CalendarMode.kt)
-- Define os modos de seleção (`Single` e `Range`).
+#### [NEW] [CreditCardState.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/components/src/main/java/com/example/designsystem/components/creditcard/state/CreditCardState.kt)
+- Estado de visualização (`CreditCardScreenState`) contendo lista de cartões e estado do Bottom Sheet de cadastro.
 
-#### [NEW] [CalendarState.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/src/main/java/com/example/designsystem/components/calendar/state/CalendarState.kt)
-- Estado imutável contendo `visibleMonth`, `selectedDate`, `startDate`, `endDate`, `mode`.
+#### [NEW] [CreditCardCardView.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/components/src/main/java/com/example/designsystem/components/creditcard/ui/CreditCardCardView.kt)
+- Componente visual estilizado representando um cartão de crédito físico/virtual (com gradiente, bandeira, últimos 4 dígitos, nome e validade).
 
-#### [NEW] [CalendarIntent.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/src/main/java/com/example/designsystem/components/calendar/intent/CalendarIntent.kt)
-- Intenções do usuário (`SelectDate`, `NextMonth`, `PreviousMonth`, `ChangeMode`).
+#### [NEW] [CreditCardBottomSheet.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/components/src/main/java/com/example/designsystem/components/creditcard/ui/CreditCardBottomSheet.kt)
+- Bottom Sheet contendo o formulário de cadastro validado (número, titular, validade, CVV).
 
-#### [NEW] [CalendarComponent.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/src/main/java/com/example/designsystem/components/calendar/ui/CalendarComponent.kt)
-- Comprovável, acessível e responsivo `Calendar` Composable com grade de dias, cabeçalho de mês/ano, botões de navegação e suporte a seleções únicas e de intervalo.
+#### [NEW] [CreditCardScreen.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/components/src/main/java/com/example/designsystem/components/creditcard/ui/CreditCardScreen.kt)
+- Tela dedicada de visualização de cartões cadastrados, lista/carrossel, botão de adicionar cartão (abre o bottom sheet) e ações de exclusão / cartão principal.
 
-#### [NEW] [CalendarPreviews.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/src/main/java/com/example/designsystem/components/calendar/preview/CalendarPreviews.kt)
-- Compose Previews para o modo Single, modo Range e estados variados.
+#### [NEW] [CreditCardPreviews.kt](file:///C:/Users/tiago/OneDrive/Documentos/Android/file-uploader-poc/designsystem/components/src/main/java/com/example/designsystem/components/creditcard/preview/CreditCardPreviews.kt)
+- Compose Previews para o cartão visual, Bottom Sheet de cadastro e Tela de Visualização.
 
 ## Plano de Verificação
 
 ### Testes Automatizados
-- Compilação e build do módulo `:designsystem` via Gradle (`gradle_build(":designsystem:assembleDebug")`).
+- Testes unitários para o algoritmo de Luhn, formatação e detecção de bandeira.
+- Compilação do projeto e verificação de Compose Previews (`render_compose_preview`).
 
 ### Verificação Manual
-- Renderização via Compose Previews e inspeção visual.
+- Execução do app / visualização de previews no Android Studio.

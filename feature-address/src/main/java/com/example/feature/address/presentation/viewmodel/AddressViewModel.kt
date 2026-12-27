@@ -2,6 +2,7 @@ package com.example.feature.address.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.core.extensions.updateState
 import com.example.feature.address.business.AddressBusinessLogic
 import com.example.feature.address.business.AddressValidationResult
 import com.example.feature.address.business.CepErrorType
@@ -15,7 +16,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class AddressViewModel(
@@ -65,7 +65,7 @@ class AddressViewModel(
 
     private fun handleUpdateCep(cepInput: String) {
         val cep = cepInput.take(9)
-        _uiState.update { it.copy(cep = cep, cepError = null) }
+        _uiState.updateState { it.copy(cep = cep, cepError = null) }
         if (businessLogic.isCepValid(cep)) {
             fetchAddressByCep(cep)
         }
@@ -73,7 +73,7 @@ class AddressViewModel(
     }
 
     private fun handleClearCep() {
-        _uiState.update {
+        _uiState.updateState {
             it.copy(
                 cep = "",
                 cepError = stringProvider.getCepRequiredError(),
@@ -85,16 +85,16 @@ class AddressViewModel(
     }
 
     private fun handleToggleWebView(show: Boolean) {
-        _uiState.update { it.copy(showWebView = show) }
+        _uiState.updateState { it.copy(showWebView = show) }
     }
 
     private fun handleUpdateStreet(street: String) {
-        _uiState.update { it.copy(street = street, streetError = null) }
+        _uiState.updateState { it.copy(street = street, streetError = null) }
         validateForm()
     }
 
     private fun handleClearStreet() {
-        _uiState.update {
+        _uiState.updateState {
             it.copy(
                 street = "",
                 streetError = stringProvider.getStreetRequiredError()
@@ -104,12 +104,12 @@ class AddressViewModel(
     }
 
     private fun handleUpdateNeighborhood(neighborhood: String) {
-        _uiState.update { it.copy(neighborhood = neighborhood, neighborhoodError = null) }
+        _uiState.updateState { it.copy(neighborhood = neighborhood, neighborhoodError = null) }
         validateForm()
     }
 
     private fun handleClearNeighborhood() {
-        _uiState.update {
+        _uiState.updateState {
             it.copy(
                 neighborhood = "",
                 neighborhoodError = stringProvider.getNeighborhoodRequiredError()
@@ -119,12 +119,12 @@ class AddressViewModel(
     }
 
     private fun handleUpdateNumber(number: String) {
-        _uiState.update { it.copy(number = number, numberError = null) }
+        _uiState.updateState { it.copy(number = number, numberError = null) }
         validateForm()
     }
 
     private fun handleClearNumber() {
-        _uiState.update {
+        _uiState.updateState {
             it.copy(
                 number = "",
                 numberError = stringProvider.getNumberRequiredError()
@@ -134,7 +134,7 @@ class AddressViewModel(
     }
 
     private fun handleToggleWithoutNumber(withoutNumber: Boolean) {
-        _uiState.update {
+        _uiState.updateState {
             it.copy(
                 isWithoutNumber = withoutNumber,
                 number = if (withoutNumber) "" else it.number,
@@ -145,11 +145,11 @@ class AddressViewModel(
     }
 
     private fun handleUpdateComplement(complement: String) {
-        _uiState.update { it.copy(complement = complement) }
+        _uiState.updateState { it.copy(complement = complement) }
     }
 
     private fun handleClearComplement() {
-        _uiState.update { it.copy(complement = "") }
+        _uiState.updateState { it.copy(complement = "") }
     }
 
     private fun handleSaveAddress() {
@@ -165,7 +165,7 @@ class AddressViewModel(
                         complement = currentState.complement
                     )
                 )
-                _uiState.update { it.copy(savedSuccessfully = true) }
+                _uiState.updateState { it.copy(savedSuccessfully = true) }
                 _sideEffect.send(AddressSideEffect.NavigateBack)
             }
         }
@@ -173,9 +173,9 @@ class AddressViewModel(
 
     private fun fetchAddressByCep(cep: String) {
         viewModelScope.launch {
-            _uiState.update { it.copy(isLoadingCep = true, cepError = null) }
+            _uiState.updateState { it.copy(isLoadingCep = true, cepError = null) }
             val address = businessLogic.fetchAddress(cep)
-            _uiState.update {
+            _uiState.updateState {
                 if (address != null) {
                     it.copy(
                         isLoadingCep = false,
@@ -204,7 +204,7 @@ class AddressViewModel(
             number = currentState.number,
             isWithoutNumber = currentState.isWithoutNumber
         )
-        _uiState.update { it.copy(isFormValid = isValid) }
+        _uiState.updateState { it.copy(isFormValid = isValid) }
     }
 
     private fun validateAndShowErrors(): Boolean {
@@ -219,7 +219,7 @@ class AddressViewModel(
 
         return when (validationResult) {
             is AddressValidationResult.Valid -> {
-                _uiState.update {
+                _uiState.updateState {
                     it.copy(
                         cepError = null,
                         streetError = null,
@@ -240,7 +240,7 @@ class AddressViewModel(
                 val neighborhoodErr = if (validationResult.neighborhoodError) stringProvider.getNeighborhoodRequiredError() else null
                 val numErr = if (validationResult.numberError) stringProvider.getNumberRequiredError() else null
 
-                _uiState.update {
+                _uiState.updateState {
                     it.copy(
                         cepError = cepErr,
                         streetError = streetErr,

@@ -1,4 +1,7 @@
-- [ ] 1. Criar modelos de dados e enumerações (`CalendarMode.kt`, `CalendarState.kt`, `CalendarIntent.kt`)
-- [ ] 2. Implementar a lógica de grade de calendário e a UI principal em `CalendarComponent.kt`
-- [ ] 3. Criar Compose Previews em `CalendarPreviews.kt`
-- [ ] 4. Compilar e verificar o build do módulo `:designsystem`
+- [x] 1. Criar modelos de dados e bandeiras de cartão (`CreditCardModels.kt`)
+- [x] 2. Implementar utilitários de validação (Luhn, formatação e detecção de bandeira) (`CreditCardValidation.kt`)
+- [x] 3. Criar componente visual do cartão (`CreditCardCardView.kt`)
+- [x] 4. Criar Bottom Sheet de cadastro de cartão (`CreditCardBottomSheet.kt`)
+- [x] 5. Criar Tela dedicada de visualização de cartões (`CreditCardScreen.kt`)
+- [x] 6. Criar Compose Previews (`CreditCardPreviews.kt`)
+- [x] 7. Verificar a compilação e testes unitários (`gradle_build`)

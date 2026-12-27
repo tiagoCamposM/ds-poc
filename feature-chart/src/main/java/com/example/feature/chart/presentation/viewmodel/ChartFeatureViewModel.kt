@@ -2,6 +2,7 @@ package com.example.feature.chart.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.core.extensions.updateState
 import com.example.designsystem.components.linechart.models.LineChartStatus
 import com.example.feature.chart.business.ChartBusinessLogic
 import com.example.feature.chart.presentation.intent.ChartFeatureIntent
@@ -12,7 +13,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class ChartFeatureViewModel(
@@ -40,7 +40,7 @@ class ChartFeatureViewModel(
         val currentSeries = mutableUiState.value.series
         val newSelection = chartBusinessLogic.calculateSelection(currentSeries, targetX)
 
-        mutableUiState.update { currentState ->
+        mutableUiState.updateState { currentState ->
             currentState.copy(selection = newSelection)
         }
     }
@@ -50,13 +50,13 @@ class ChartFeatureViewModel(
     }
 
     private fun handleClearSelection() {
-        mutableUiState.update { currentState ->
+        mutableUiState.updateState { currentState ->
             currentState.copy(selection = null)
         }
     }
 
     private fun handleSelectPreset(presetId: String) {
-        mutableUiState.update { currentState ->
+        mutableUiState.updateState { currentState ->
             val updatedSeries = chartBusinessLogic.filterSeriesByPreset(currentState.fullSeries, presetId)
             currentState.copy(
                 selectedPresetId = presetId,
@@ -71,7 +71,7 @@ class ChartFeatureViewModel(
     }
 
     private fun handleRetryLoading() {
-        mutableUiState.update { currentState ->
+        mutableUiState.updateState { currentState ->
             currentState.copy(status = LineChartStatus.Normal, errorMessage = null)
         }
     }

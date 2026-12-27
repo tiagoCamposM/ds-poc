@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "ds-poc"
-include(":app", ":designsystem:core", ":designsystem:components", ":feature-upload", ":feature-address", ":feature-bottomsheet", ":feature-error", ":feature-chart", ":feature-calendar")
+include(":app", ":core", ":designsystem:core", ":designsystem:components", ":feature-upload", ":feature-address", ":feature-bottomsheet", ":feature-error", ":feature-chart", ":feature-calendar", ":feature-creditcard")

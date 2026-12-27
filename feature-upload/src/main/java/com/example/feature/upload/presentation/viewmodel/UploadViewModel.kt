@@ -2,12 +2,13 @@ package com.example.feature.upload.presentation.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.core.extensions.updateState
 import com.example.feature.upload.domain.UploadFileResolver
 import com.example.feature.upload.domain.UploadRepository
 import com.example.feature.upload.domain.model.UploadFile
-import com.example.feature.upload.presentation.state.UploadFileUiState
 import com.example.feature.upload.presentation.intent.UploadIntent
 import com.example.feature.upload.presentation.sideeffect.UploadSideEffect
+import com.example.feature.upload.presentation.state.UploadFileUiState
 import com.example.feature.upload.presentation.state.UploadUiState
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.CancellationException
@@ -19,7 +20,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class UploadViewModel(
@@ -94,7 +94,7 @@ class UploadViewModel(
             if (newFiles.isEmpty()) return@launch
 
             filesById.putAll(newFiles.associateBy { it.id })
-            _uiState.update { current ->
+            _uiState.updateState { current ->
                 val newItems = newFiles.map { file ->
                     UploadFileUiState(
                         id = file.id,
@@ -114,7 +114,7 @@ class UploadViewModel(
         uploadJobs.remove(fileId)?.cancel()
         filesById.remove(fileId)
 
-        _uiState.update { current ->
+        _uiState.updateState { current ->
             current.copy(
                 files = current.files
                     .filterNot { it.id == fileId }
@@ -161,7 +161,7 @@ class UploadViewModel(
         status: UploadFileStatus,
         errorMessage: String? = null,
     ) {
-        _uiState.update { current ->
+        _uiState.updateState { current ->
             val updatedFiles = current.files.map { file ->
                 if (file.id == fileId) {
                     file.copy(status = status, errorMessage = errorMessage)

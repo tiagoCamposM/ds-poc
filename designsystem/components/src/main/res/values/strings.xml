@@ -47,4 +47,22 @@
     <!-- Calendar Component Strings -->
     <string name="ds_calendar_previous_month">Mês anterior</string>
     <string name="ds_calendar_next_month">Próximo mês</string>
+
+    <!-- Credit Card Component Strings -->
+    <string name="ds_credit_card_title">Meus Cartões</string>
+    <string name="ds_credit_card_empty">Nenhum cartão cadastrado</string>
+    <string name="ds_credit_card_add_first">Adicionar Primeiro Cartão</string>
+    <string name="ds_credit_card_add_title">Cadastrar Cartão de Crédito</string>
+    <string name="ds_credit_card_number_label">Número do Cartão (%1$s)</string>
+    <string name="ds_credit_card_name_label">Nome do Titular</string>
+    <string name="ds_credit_card_expiry_label">Validade (MM/YY)</string>
+    <string name="ds_credit_card_cvv_label">CVV</string>
+    <string name="ds_credit_card_save">Salvar Cartão</string>
+    <string name="ds_credit_card_principal">Principal</string>
+    <string name="ds_credit_card_make_principal">Tornar Principal</string>
+    <string name="ds_credit_card_delete">Excluir cartão</string>
+    <string name="ds_credit_card_back">Voltar</string>
+    <string name="ds_credit_card_holder_title">TITULAR</string>
+    <string name="ds_credit_card_holder_placeholder">NOME DO TITULAR</string>
+    <string name="ds_credit_card_expiry_title">VALIDADE</string>
 </resources>

@@ -39,6 +39,7 @@ dependencies {
     implementation(project(":feature-error"))
     implementation(project(":feature-chart"))
     implementation(project(":feature-calendar"))
+    implementation(project(":feature-creditcard"))
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.runtime)

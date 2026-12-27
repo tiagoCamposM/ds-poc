@@ -36,6 +36,7 @@ fun MainScreen(
     onNavigateToErrorScreen: () -> Unit,
     onNavigateToChart: () -> Unit,
     onNavigateToCalendarDemo: () -> Unit,
+    onNavigateToCreditCard: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
@@ -217,6 +218,28 @@ fun MainScreen(
                     Spacer(modifier = Modifier.height(SPACER_HEIGHT_DP.dp))
                     DsText(
                         text = stringResource(R.string.main_calendar_desc),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+
+            ElevatedCard(
+                onClick = onNavigateToCreditCard,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(PADDING_CONTAINER_DP.dp),
+                ) {
+                    DsText(
+                        text = stringResource(R.string.main_credit_card_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Spacer(modifier = Modifier.height(SPACER_HEIGHT_DP.dp))
+                    DsText(
+                        text = stringResource(R.string.main_credit_card_desc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

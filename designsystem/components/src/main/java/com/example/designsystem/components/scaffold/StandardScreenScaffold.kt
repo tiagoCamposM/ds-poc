@@ -37,7 +37,7 @@ private const val BUTTON_HEIGHT_DP = 50
 private const val SPACING_STANDARD_DP = 16
 
 /**
- * Flexible base screen scaffold providing optional TopAppBar and bottom action button.
+ * Flexible base screen scaffold providing optional TopAppBar and title.
  * Ideal for lists (LazyColumn) or custom scroll layouts where consumer manages layout/padding.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -45,6 +45,7 @@ private const val SPACING_STANDARD_DP = 16
 fun StandardScreenScaffold(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    title: @Composable (() -> Unit)? = null,
     actionButtonText: String? = null,
     onActionClick: (() -> Unit)? = null,
     isActionEnabled: Boolean = true,
@@ -53,15 +54,17 @@ fun StandardScreenScaffold(
     Scaffold(
         modifier = modifier,
         topBar = {
-            if (onBack != null) {
+            if (onBack != null || title != null) {
                 TopAppBar(
-                    title = { },
+                    title = title ?: { },
                     navigationIcon = {
-                        DsIconButton(onClick = onBack) {
-                            DsIcon(
-                                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                contentDescription = stringResource(R.string.ds_scaffold_back)
-                            )
+                        if (onBack != null) {
+                            DsIconButton(onClick = onBack) {
+                                DsIcon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(R.string.ds_scaffold_back)
+                                )
+                            }
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
@@ -105,6 +108,47 @@ fun StandardScreenScaffold(
 }
 
 /**
+ * Specialized screen scaffold providing TopAppBar, title, and a FloatingActionButton.
+ * Ideal for lists or management screens with a FAB.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ScaffoldFormWithFloatingButton(
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+    title: @Composable (() -> Unit)? = null,
+    floatingActionButton: @Composable () -> Unit,
+    content: @Composable (PaddingValues) -> Unit
+) {
+    Scaffold(
+        modifier = modifier,
+        topBar = {
+            if (onBack != null || title != null) {
+                TopAppBar(
+                    title = title ?: { },
+                    navigationIcon = {
+                        if (onBack != null) {
+                            DsIconButton(onClick = onBack) {
+                                DsIcon(
+                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                    contentDescription = stringResource(R.string.ds_scaffold_back)
+                                )
+                            }
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                    )
+                )
+            }
+        },
+        floatingActionButton = floatingActionButton
+    ) { innerPadding ->
+        content(innerPadding)
+    }
+}
+
+/**
  * Specialized screen scaffold for forms and scrollable content.
  * Automatically wraps content in a vertical scrollable column with standard padding and spacing,
  * eliminating form scroll boilerplate.
@@ -113,6 +157,7 @@ fun StandardScreenScaffold(
 fun FormScreenScaffold(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+    title: @Composable (() -> Unit)? = null,
     actionButtonText: String? = null,
     onActionClick: (() -> Unit)? = null,
     isActionEnabled: Boolean = true,
@@ -121,6 +166,7 @@ fun FormScreenScaffold(
     StandardScreenScaffold(
         modifier = modifier,
         onBack = onBack,
+        title = title,
         actionButtonText = actionButtonText,
         onActionClick = onActionClick,
         isActionEnabled = isActionEnabled

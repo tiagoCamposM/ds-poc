@@ -19,4 +19,6 @@
     <string name="main_chart_desc">Componente de gráfico de linhas com suporte a múltiplas séries, mira (crosshair), presets, animações e acessibilidade.</string>
     <string name="main_calendar_title">Componente de Calendário (Calendar)</string>
     <string name="main_calendar_desc">Exemplo interativo de calendário com suporte a seleção de data única e intervalo de datas.</string>
+    <string name="main_credit_card_title">Cartão de Crédito (Credit Card)</string>
+    <string name="main_credit_card_desc">Gerenciamento de cartões de crédito com detecção de bandeira, validação de Luhn e bottom sheet de cadastro.</string>
 </resources>

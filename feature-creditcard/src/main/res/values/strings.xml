@@ -1,0 +1,5 @@
+<resources>
+    <string name="credit_card_feature_toast_added">Cartão cadastrado com sucesso!</string>
+    <string name="credit_card_feature_toast_deleted">Cartão excluído.</string>
+    <string name="credit_card_feature_toast_default">Cartão definido como principal.</string>
+</resources>
