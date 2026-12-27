@@ -1,40 +1,69 @@
-# Agentic Development Workflow
+# DS POC - Multi-Module Android Architecture & Design System
 
-This repository separates **specification refinement** from **implementation**. The two agents have different responsibilities and should not be used interchangeably.
+Este repositório é uma Prova de Conceito (POC) de uma arquitetura Android moderna, altamente modularizada, desenvolvida em **Jetpack Compose**, com **Design System** escalável, fluxo **MVI (Model-View-Intent)**, camada de lógica de negócios desacoplada e fluxos de trabalho agentivos de IA (`agentic/`).
 
-## Recommended workflow
+---
 
-1. **Start with a BDD or product description.** It may be incomplete and written in natural language.
-2. **Use the BDD Refinement Agent** (`agents/bdd_refinement_agent.md`). It follows `skills/bdd_refinement_workflow.md` and `rules/bdd_quality.md` to inspect the source, identify ambiguity, ask focused questions, recommend decisions, and refine the functional and technical semantics.
-3. **Review the refined specification.** The agent must distinguish confirmed decisions, accepted recommendations, open questions, and deferred ideas. It must not implement code during this phase.
-4. **Approve the specification explicitly.** The final artifact should be marked `Approved for implementation`. Generating a document does not automatically mean it is approved.
-5. **Use the Feature Developer Agent** (`agents/feature_developer_agent.md`) with the approved specification. It follows the relevant project rules and implementation skill.
-6. **Validate implementation against the approved requirements and Gherkin scenarios.** Any deviation or unimplemented requirement must be reported rather than silently changing the specification.
+## 🏛️ Arquitetura do Projeto
 
-## Separation of responsibilities
+O projeto é dividido em módulos independentes seguindo os princípios de **Clean Architecture** e **Modularização por Funcionalidade**:
 
-| Asset | Responsibility |
-|---|---|
-| `agents/bdd_refinement_agent.md` | Facilitates collaborative refinement; does not implement product code. |
-| `skills/bdd_refinement_workflow.md` | Defines the repeatable refinement procedure and expected output. |
-| `rules/bdd_quality.md` | Defines quality standards for requirements and BDD artifacts. |
-| `templates/technical_specification_template.md` | Provides the structure for the implementation-ready specification. |
-| `prompts/refine_bdd.md` | Reusable prompt to start a refinement session. |
-| `agents/feature_developer_agent.md` | Implements an approved specification in the target project. |
-| `skills/mvi_feature_implementation.md` | Describes Android/MVI implementation paths when applicable. |
-| `prompts/implement_approved_spec.md` | Reusable prompt to hand an approved specification to the developer agent. |
-| `rules/*.md` | Provide quality and project-specific engineering constraints. |
+```
+.
+├── :app                       # Host principal da aplicação e navegação entre demos
+├── :core                      # Utilitários globais (extensões de StateFlow, corrotinas, etc.)
+├── :designsystem
+│   ├── :core                  # Primitivas de UI, tokens de design (Cores, Tipografia) e componentes base
+│   └── :components            # Componentes visuais reutilizáveis (CreditCard, Address, LineChart, Calendar, etc.)
+└── :feature-*                 # Módulos de funcionalidades desacopladas
+    ├── :feature-creditcard    # Gestão de Cartões de Crédito (Validações Luhn, CVV, Validade)
+    ├── :feature-address       # Consulta e formulário de Endereço (Validação de CEP, WebView)
+    ├── :feature-chart         # Gráficos de Linha (Filtros de séries temporais, drag selection)
+    ├── :feature-upload        # Upload de arquivos (Resolução de URI, progresso e estados)
+    ├── :feature-calendar      # Calendário (Seleção individual e de período)
+    ├── :feature-bottomsheet   # Componente e telas de Bottom Sheet
+    └── :feature-error         # Telas de erro e reconexão
+```
 
-Do not ask the agent to simply rewrite the existing document. It should challenge assumptions, explain trade-offs, and ask focused questions about decisions that materially affect observable behavior. Recommendations become requirements only after you approve them.
+---
 
-## Important principle
+## 💡 Princípios Arquiteturais
 
-The specification describes **what the component must do** and **how its behavior can be verified**. The implementation agent decides **how to build it** using the target project's existing conventions. Keep technology-specific details out of a technology-neutral specification unless a technology-specific design is explicitly requested.
+### 1. Camada de Negócio Desacoplada (`<Feature>BusinessLogic`)
+- Toda regra de negócio, algoritmo de validação (ex: algoritmo de Luhn, validade de cartão, formato de CEP) e manipulação de modelo de domínio reside em uma classe dedicada `<Feature>BusinessLogic` localizada no pacote `com.example.feature.<feature>.business`.
+- As **ViewModels** permanecem magras, focadas unicamente na coordenação do Estado de UI (`StateFlow`), despacho de intenções (`onIntent`) e transmissão de efeitos colaterais (`SideEffects`).
 
-## Example: start a refinement session
+### 2. Extensões de Estado do Módulo `:core`
+- Gerenciamento de estado de UI simplificado e imutável através das extensões em `com.example.core.extensions.*`:
+  - **`updateState { currentState -> ... }`**: Para atualização direta e limpa de estados planos.
+  - **`updateNested(getter, setter, transform)`**: Para atualizar estados aninhados (ex: `state.screenState.formState`) de forma imutável, eliminando aninhamento excessivo de chamadas `.copy()`.
 
-> Use the BDD Refinement Agent to refine the attached BDD. First audit it for ambiguity, contradictions, missing edge cases, and decisions that affect the public contract. Then work through the highest-impact open decisions with me, one topic at a time, recommending defaults where useful. Do not write implementation code. Once the decisions are resolved, produce a self-contained specification using the template and wait for my approval.
+### 3. Padrão MVI (Model-View-Intent)
+- **State (`UiState`):** Estado único e imutável representando o estado visual da tela.
+- **Intent:** Intenções do usuário ou eventos de UI enviados para a ViewModel via `onIntent(intent)`.
+- **SideEffect:** Eventos pontuais e temporários (ex: Toasts, Navegação, Pickers) transmitidos via `Channel`/`Flow`.
 
-## Example: start implementation
+---
 
-> Use the Feature Developer Agent to implement the attached specification. Confirm that this is the approved version, inspect the project and applicable rules, map requirements to implementation tasks and tests, then implement only the requested scope. Report actual test results and any deviations.
+## 🤖 Agentic AI Workflow (`.agents/` & `agentic/`)
+
+O repositório possui uma estrutura configurada para agentes de IA que auxiliam no desenvolvimento:
+
+- **BDD Refinement Agent (`agents/bdd_refinement_agent.md`):** Refina requisitos e critérios de aceitação sem escrever código de produção.
+- **Feature Developer Agent (`agents/android_feature_developer_agent.md`):** Implementa requisitos aprovados seguindo estritamente as regras de arquitetura.
+- **Skills (`.agents/skills/`):**
+  - `bdd-refinement`: Análise de requisitos e eliminação de ambiguidades.
+  - `android-ds-component`: Construção de componentes reutilizáveis do Design System.
+  - `android-mvi-feature-implementation`: Implementação de features completas em MVI.
+  - `git-push-and-update-rules`: Automação de commit e push mantendo as regras dos agentes sincronizadas.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Linguagem:** Kotlin 2.5.0
+- **UI Toolkit:** Jetpack Compose (BOM 2026.11.01) + Material 3
+- **Concorrência:** Kotlin Coroutines & Flow
+- **Coleções Imutáveis:** `kotlinx.collections.immutable`
+- **Build System:** Gradle (AGP 9.5.0, Version Catalog em `gradle/libs.versions.toml`)
+- **Min SDK:** 24 | **Compile SDK:** 37
